@@ -100039,12 +100039,11 @@ static const PrecomputedPrecision kPrecisionTestNumbers[] = {
   {5.9485998555293638609297584e+88, 2, "59", 89},
 };
 
-
-Vector<const PrecomputedPrecision> PrecomputedPrecisionRepresentations() {
+base::Vector<const PrecomputedPrecision> PrecomputedPrecisionRepresentations() {
   int number_elements =
       sizeof(kPrecisionTestNumbers) / sizeof(PrecomputedPrecision);
-  return Vector<const PrecomputedPrecision>(kPrecisionTestNumbers,
-                                            number_elements);
+  return base::Vector<const PrecomputedPrecision>(kPrecisionTestNumbers,
+                                                  number_elements);
 }
 
 }  // namespace internal

@@ -100039,12 +100039,11 @@ static const PrecomputedFixed kFixedTestNumbers[] = {
   {1.8209753351049137115478516e+09, 16, "18209753351049137115478516", 10}
 };
 
-
-Vector<const PrecomputedFixed> PrecomputedFixedRepresentations() {
+base::Vector<const PrecomputedFixed> PrecomputedFixedRepresentations() {
   int number_elements = sizeof(kFixedTestNumbers) / sizeof(PrecomputedFixed);
-  return Vector<const PrecomputedFixed>(kFixedTestNumbers, number_elements);
+  return base::Vector<const PrecomputedFixed>(kFixedTestNumbers,
+                                              number_elements);
 }
-
 
 }  // namespace internal
 }  // namespace v8

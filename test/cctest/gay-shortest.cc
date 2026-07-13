@@ -100039,12 +100039,11 @@ static const PrecomputedShortest kShortestTestNumbers[] = {
   {8.1205022656023800444116331e-271, "812050226560238", -270}
 };
 
-
-Vector<const PrecomputedShortest> PrecomputedShortestRepresentations() {
+base::Vector<const PrecomputedShortest> PrecomputedShortestRepresentations() {
   int number_elements =
       sizeof(kShortestTestNumbers) / sizeof(PrecomputedShortest);
-  return Vector<const PrecomputedShortest>(kShortestTestNumbers,
-                                           number_elements);
+  return base::Vector<const PrecomputedShortest>(kShortestTestNumbers,
+                                                 number_elements);
 }
 
 }  // namespace internal
