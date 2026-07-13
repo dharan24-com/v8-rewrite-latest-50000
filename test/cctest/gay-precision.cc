@@ -34,7 +34,7 @@
 #include "test/cctest/gay-precision.h"
 
 namespace v8 {
-namespace base {
+namespace internal {
 
 static const PrecomputedPrecision kPrecisionTestNumbers[] = {
   {2.3024669636324308799278094e-83, 2, "23", -82},
@@ -100039,12 +100039,12 @@ static const PrecomputedPrecision kPrecisionTestNumbers[] = {
   {5.9485998555293638609297584e+88, 2, "59", 89},
 };
 
-Vector<const PrecomputedPrecision> PrecomputedPrecisionRepresentations() {
+base::Vector<const PrecomputedPrecision> PrecomputedPrecisionRepresentations() {
   int number_elements =
       sizeof(kPrecisionTestNumbers) / sizeof(PrecomputedPrecision);
-  return Vector<const PrecomputedPrecision>(kPrecisionTestNumbers,
-                                            number_elements);
+  return base::Vector<const PrecomputedPrecision>(kPrecisionTestNumbers,
+                                                  number_elements);
 }
 
-}  // namespace base
+}  // namespace internal
 }  // namespace v8

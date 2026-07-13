@@ -34,7 +34,7 @@
 #include "test/cctest/gay-shortest.h"
 
 namespace v8 {
-namespace base {
+namespace internal {
 
 static const PrecomputedShortest kShortestTestNumbers[] = {
   {1.3252057186783201350530603e-106, "13252057186783201", -105},
@@ -100039,12 +100039,12 @@ static const PrecomputedShortest kShortestTestNumbers[] = {
   {8.1205022656023800444116331e-271, "812050226560238", -270}
 };
 
-Vector<const PrecomputedShortest> PrecomputedShortestRepresentations() {
+base::Vector<const PrecomputedShortest> PrecomputedShortestRepresentations() {
   int number_elements =
       sizeof(kShortestTestNumbers) / sizeof(PrecomputedShortest);
-  return Vector<const PrecomputedShortest>(kShortestTestNumbers,
-                                           number_elements);
+  return base::Vector<const PrecomputedShortest>(kShortestTestNumbers,
+                                                 number_elements);
 }
 
-}  // namespace base
+}  // namespace internal
 }  // namespace v8
