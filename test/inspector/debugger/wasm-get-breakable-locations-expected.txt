@@ -2,9 +2,10 @@ Tests breakable locations in wasm
 Running testFunction...
 Script nr 0 parsed. URL: v8://test/setup
 Script nr 1 parsed. URL: v8://test/runTestFunction
-Script nr 2 parsed. URL: wasm://wasm/6a95b41e/6a95b41e-0
+Script nr 2 parsed. URL: wasm://wasm/6a95b41e
+Script nr 3 parsed. URL: wasm://wasm/6a95b41e/6a95b41e-0
 This is a wasm script (nr 0).
-Script nr 3 parsed. URL: wasm://wasm/6a95b41e/6a95b41e-1
+Script nr 4 parsed. URL: wasm://wasm/6a95b41e/6a95b41e-1
 This is a wasm script (nr 1).
 Querying breakable locations for all wasm scripts now...
 Requesting all breakable locations in wasm script 0
@@ -62,7 +63,7 @@ Setting at wasm://wasm/6a95b41e/6a95b41e-1:7:0
 Success!
 Running wasm code...
 Missing breakpoints: 11
-Script nr 4 parsed. URL: v8://test/runWasm
+Script nr 5 parsed. URL: v8://test/runWasm
 Stopped at wasm://wasm/6a95b41e/6a95b41e-1:1:2
 Missing breakpoints: 10
 Stopped at wasm://wasm/6a95b41e/6a95b41e-1:2:2
