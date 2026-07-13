@@ -29,7 +29,7 @@
 // have been generated using Gay's dtoa to produce the shortest representation:
 //          decimal_rep = dtoa(v, 0, 0, &decimal_point, &sign, nullptr);
 
-#include "src/v8.h"
+#include "src/init/v8.h"
 
 #include "test/cctest/gay-shortest.h"
 

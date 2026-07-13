@@ -29,7 +29,7 @@
 // have been generated using Gay's dtoa to produce the fixed representation:
 //         dtoa(v, 3, number_digits, &decimal_point, &sign, nullptr);
 
-#include "src/v8.h"
+#include "src/init/v8.h"
 
 #include "test/cctest/gay-fixed.h"
 
