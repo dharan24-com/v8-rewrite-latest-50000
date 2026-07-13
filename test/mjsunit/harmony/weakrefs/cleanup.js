@@ -19,7 +19,7 @@
 
   // Ignition holds references to objects in temporary registers. These will be
   // released when the function exits. So only access o inside a function to
-  // prevent any references to objects in temporary registers when a gc is
+  // prevent any references to objects in temporary registers when a gc occurs
   (function () {
     fg.register(o1, 1);
     fg.register(o2, 2);
