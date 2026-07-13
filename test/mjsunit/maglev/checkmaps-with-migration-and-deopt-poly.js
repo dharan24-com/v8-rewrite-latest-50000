@@ -21,7 +21,8 @@ const anotherOldObject = new Vector(0); // Map1
 magnitude(zero);
 
 // Make the feedback polymorphic with an unrelated map.
-magnitude({a: 0, b: 0, c: 0, x: 0});
+const unrelated = {a: 0, b: 0, c: 0, x: 0};
+magnitude(unrelated);
 
 const nonzero = new Vector(0.6); // Map2
 
