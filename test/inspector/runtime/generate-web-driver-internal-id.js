@@ -98,7 +98,7 @@ async function testExpression(expression) {
 }
 
 function dumpResult(result) {
-  if (result && result.result && result.result.result && result.result.result.webDriverValue) {
+  if (result?.result?.result?.webDriverValue) {
     InspectorTest.logMessage(result.result.result.webDriverValue);
   } else {
     InspectorTest.log("...no webDriverValue...");
