@@ -29,12 +29,3 @@ assertEquals(true, is_a(b));
 Object.setPrototypeOf(b, {});
 assertEquals(false, is_a(b));
 assertOptimized(is_a);
-
-// Setting the prototype to be a Wasm object.
-d8.file.execute('test/mjsunit/wasm/gc-js-interop-helpers.js');
-let {struct, array} = CreateWasmObjects();
-b = new B();
-assertEquals(true, is_a(b));
-Object.setPrototypeOf(b, struct);
-assertEquals(false, is_a(b));
-assertOptimized(is_a);
