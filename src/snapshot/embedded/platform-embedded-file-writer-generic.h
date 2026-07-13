@@ -5,9 +5,6 @@
 #ifndef V8_SNAPSHOT_EMBEDDED_PLATFORM_EMBEDDED_FILE_WRITER_GENERIC_H_
 #define V8_SNAPSHOT_EMBEDDED_PLATFORM_EMBEDDED_FILE_WRITER_GENERIC_H_
 
-#include <cinttypes>
-#include <cstdio>  // For FILE.
-
 #include "src/base/macros.h"
 #include "src/globals.h"  // For V8_OS_WIN_X64
 #include "src/snapshot/embedded/platform-embedded-file-writer-base.h"
@@ -21,9 +18,9 @@ class PlatformEmbeddedFileWriterGeneric
   PlatformEmbeddedFileWriterGeneric(EmbeddedTargetArch target_arch,
                                     EmbeddedTargetOs target_os)
       : target_arch_(target_arch), target_os_(target_os) {
-    // TODO(jgruber): Remove these once platforms have been split off.
-    USE(target_arch_);
-    USE(target_os_);
+    DCHECK(target_os_ == EmbeddedTargetOs::kChromeOS ||
+           target_os_ == EmbeddedTargetOs::kFuchsia ||
+           target_os_ == EmbeddedTargetOs::kGeneric);
   }
 
   void SectionText() override;
@@ -51,19 +48,6 @@ class PlatformEmbeddedFileWriterGeneric
   void FileEpilogue() override;
 
   int IndentedDataDirective(DataDirective directive) override;
-
-#if defined(V8_OS_WIN_X64)
-  // TODO(jgruber): Move these to the windows-specific writer.
-  void StartPdataSection();
-  void EndPdataSection();
-  void StartXdataSection();
-  void EndXdataSection();
-  void DeclareExternalFunction(const char* name);
-
-  // Emits an RVA (address relative to the module load address) specified as an
-  // offset from a given symbol.
-  void DeclareRvaToSymbol(const char* name, uint64_t offset = 0);
-#endif  // defined(V8_OS_WIN_X64)
 
  private:
   void DeclareSymbolGlobal(const char* name);
