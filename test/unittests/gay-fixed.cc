@@ -31,7 +31,7 @@
 
 #include "src/init/v8.h"
 
-#include "test/cctest/gay-fixed.h"
+#include "test/unittests/gay-fixed.h"
 
 namespace v8 {
 namespace base {

@@ -31,7 +31,7 @@
 
 #include "src/init/v8.h"
 
-#include "test/cctest/gay-shortest.h"
+#include "test/unittests/gay-shortest.h"
 
 namespace v8 {
 namespace base {
